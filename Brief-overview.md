@@ -25,6 +25,9 @@ The MultipartHolder interface acts as the bridge between the container implement
 
 Every part has a container-only unique ID (MultipartHolder.getUniqueId()) which can be used to store a reference to an exact part at a given position.
 
+## Part Shapes
+Every part has 3 shape methods that they can override: getShape(), getCollisionShape(), and getDynamicShape(). The first method (getShape) is abstract, and is used for detecting if two parts occupy the same space inside a block. The second method (getCollisionShape) is used for nearly everything else - calculating lighting, solidity logic, and collisions with entities. If this isn't overridden then it defaults to returning the main getShape(). The final method (getDynamicShape()) is used for ray-tracing and client-side bounding boxes. It has a partialTicks parameter, which allows the bounding box to follow the motion of a part. (For example a buildcraft engine, or a buildcraft pipe pulser).
+
 ## Accessing Parts
 Individual parts can be accessed via the various container methods all named similar to "getPart" or "getAllParts". For example MultipartContainer.getPart(long) will get the part with the given unique ID.
 
